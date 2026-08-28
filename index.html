@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Certificate Quick Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- STEP 0: Welcome -->
+    <div id="step0">
+      <h1>🎓 Certificate Quick Checker</h1>
+      <p>Verify event participation certificates instantly.</p>
+      <button onclick="goTo('step1')">Get Started →</button>
+    </div>
+
+    <!-- STEP 1: Choose College -->
+    <div id="step1" class="hidden">
+      <h2>Select College</h2>
+      <div id="collegeButtons" class="btnGrid"></div>
+    </div>
+
+    <!-- STEP 2: Choose Event -->
+    <div id="step2" class="hidden">
+      <h2 id="step2Title">Select Event</h2>
+      <div id="eventButtons" class="btnGrid"></div>
+      <button class="back" onclick="goTo('step1')">← Back</button>
+    </div>
+
+    <!-- STEP 3: Enter Certificate ID -->
+    <div id="step3" class="hidden">
+      <h2 id="step3Title">Verify Certificate</h2>
+      <input type="text" id="certInput" placeholder="Enter Certificate ID e.g. CERT001">
+      <button onclick="checkCertificate()">Check</button>
+      <button class="back" onclick="goTo('step2')">← Back</button>
+      <div id="result"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
