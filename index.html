@@ -4,6 +4,7 @@
   <title>Certificate Quick Checker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,12 +16,14 @@
       <h1>🎓 Certificate Quick Checker</h1>
       <p>Verify event participation certificates instantly.</p>
       <button onclick="goTo('step1')">Get Started →</button>
+      <button class="back" onclick="goTo('adminLogin')">Admin Login</button>
     </div>
 
     <!-- STEP 1: Choose College -->
     <div id="step1" class="hidden">
       <h2>Select College</h2>
       <div id="collegeButtons" class="btnGrid"></div>
+      <button class="back" onclick="goTo('step0')">← Back</button>
     </div>
 
     <!-- STEP 2: Choose Event -->
@@ -37,6 +40,25 @@
       <button onclick="checkCertificate()">Check</button>
       <button class="back" onclick="goTo('step2')">← Back</button>
       <div id="result"></div>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div id="adminLogin" class="hidden">
+      <h2>Admin Login</h2>
+      <input type="password" id="adminPass" placeholder="Enter admin password">
+      <button onclick="checkAdminLogin()">Login</button>
+      <button class="back" onclick="goTo('step0')">← Back</button>
+      <p id="loginError" style="color:red; font-size:13px;"></p>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="hidden">
+      <h2>Upload Certificate Data</h2>
+      <p style="font-size:13px;">CSV columns: college,event,certId,name,dept,year,achievement</p>
+      <input type="file" id="csvFile" accept=".csv">
+      <button onclick="handleCSVUpload()">Upload & Save</button>
+      <button class="back" onclick="goTo('step0')">← Back</button>
+      <div id="uploadStatus"></div>
     </div>
 
   </div>
